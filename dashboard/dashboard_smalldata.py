@@ -1303,6 +1303,53 @@ app_ui = ui.page_navbar(
         ),
 
         ui.card(
+        ui.card_header('Literature'),
+
+        ui.p(
+            'Although there are many studies evaluating wildfire impacts across land cover classes, relatively few studies '
+            'evaluate wildfire across types of wetlands. Land cover classifications such as the National Land Cover Database '
+            'often divide wetlands into emergent herbaceous wetlands and woody wetlands. Emergent herbaceous wetlands are defined as those '
+            'where perennial herbaceous vegetation makes up 80% or more of vegetative cover on soil periodically saturated or inundated. Woody '
+            'wetlands are defined as those where forest or shrub-scrub vegetation constitutes greater than 20% of vegetative cover on soil periodically '
+            'saturated or inundated.'
+        ),
+
+        ui.h4(
+            ui.tags.a(
+                'Understanding wildfire, vegetation shifts, and urban expansion in California landscapes',
+                href="https://www.sciencedirect.com/science/article/pii/S2666765726000190#sec0016",
+                target="_blank",
+                style="color: blue; text-decoration: underline;"
+            )
+        ),
+
+        ui.p(
+            'Thapa & Cobian-Iñiguez (2026) examines wildfire burn patterns across all land cover types in the state of California. '
+            'They determine wetlands show declining burn exposure between 2000 and 2020, which may reflect low fuel availability or '
+            'physical fire barriers (such as water) and suggests that heterogeneous wetland surfaces may buffer '
+            'fire exposure. The study also notes '
+            'that Emergent Wetlands show episodic rather than continuous wildfire exposure.'
+        ),
+
+        ui.h4(
+            ui.tags.a(
+                'Modelling and mapping burn severity of prescribed and wildfires across the southeastern United States (2000–2022)',
+                href="https://connectsci.au/wf/article/34/1/WF24137/237988/Modelling-and-mapping-burn-severity-of-prescribed",
+                target="_blank",
+                style="color: blue; text-decoration: underline;"
+            )
+        ),
+
+        ui.p(
+            'Vanderhoof et al. (2025) describes the use of a burn severity model to understand regional burn patterns across the '
+            'Southeastern United States from 2000–2022, where 14 percent of the land cover is dominated by woody wetlands. The authors determine that average '
+            'burn severity in the study area was greatest in emergent herbaceous wetlands and woody wetlands, with a relative percent area of 14.6% of woody wetlands burned and '
+            '6.8% of emergent herbaceous wetlands burned.'
+        )
+    ),
+
+
+        ui.card(
             ui.card_header('Data'),
 
             ui.h4('Wildfire Data'),
@@ -1367,7 +1414,7 @@ app_ui = ui.page_navbar(
                 ' inside the state between 1910 and 2025. For this project, data has been subset to years '
                 'between 2020 and 2025. '
             ),
-            ui.p("Overall, the findings suggest that wildfire ignition causes are associated with " \
+            ui.p("Overall, wildfire data suggests that wildfire ignition causes are associated with " \
                 "different seasonal patterns and fire-size distributions. Lightning is particularly notable "
                 "for its association with large burned areas, while several human-related causes are more frequently " \
                 "associated with smaller fires. These observations highlight the importance of considering both ignition " \
@@ -1497,7 +1544,7 @@ app_ui = ui.page_navbar(
 
     ui.p(
         "To address our central questions about wildfire impacts on wetlands across "
-        "California, take a spatial analysis approach. Both the NWI wetlands dataset and the "
+        "California, we take a spatial analysis approach. Both the NWI wetlands dataset and the "
         "CalFire fire dataset contain perimeter shapefiles, allowing us to examine the "
         "extent to which wetlands overlap with wildfire boundaries, compare wildfire occurance in wetland and "
         "non-wetland areas, and investigate how proximity to wetlands relates to wildfire occurance."
