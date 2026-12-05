@@ -81,6 +81,7 @@ marine = gpd.read_file(processed_fldr/'wetland_explore'/"marine_simpler.geojson"
 estuarine = gpd.read_file(processed_fldr/'wetland_explore'/"estuarine_simpler.geojson")
 lacustrine = gpd.read_file(processed_fldr/'wetland_explore'/"lacustrine_simpler.geojson")
 palustrine = gpd.read_file(processed_fldr/'wetland_explore'/"palustrine_simpler.geojson")
+riverine = gpd.read_file(processed_fldr/'wetland_explore'/"riverine_simpler.geojson")
 
 
 # -----------------------------------------------------------------------
@@ -676,6 +677,28 @@ folium.GeoJson(
     style_function=lambda x: {
         "color": system_colors["Palustrine"],
         "fillColor": system_colors["Palustrine"],
+        "fillOpacity": 0.9,
+        "weight": 0.5
+    },
+    tooltip=folium.GeoJsonTooltip(
+        fields=["C System", "C Subsystem", "C Class"],
+        aliases=["System:", "Subsystem:", "Class:"],
+        sticky=True
+    ),
+    control=True
+).add_to(wetland_map_right)
+
+
+# ------------------------------------------------------------
+# RIVERINE LAYER
+# ------------------------------------------------------------
+
+folium.GeoJson(
+    riverine.to_json(),
+    name="Riverine System Wetlands",
+    style_function=lambda x: {
+        "color": system_colors["Riverine"],
+        "fillColor": system_colors["Riverine"],
         "fillOpacity": 0.9,
         "weight": 0.5
     },
