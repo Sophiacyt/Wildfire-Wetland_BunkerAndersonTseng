@@ -1534,7 +1534,7 @@ app_ui = ui.page_navbar(
 
                 ui.p(
                     "Wetlands shapefile data comes from the National Wetland Inventory, downloaded for the state of California, and has been "
-                    "subset to wetlands above 10 acres. This dataset "
+                    "subset to wetlands above 10 acres. Wetlands shapefiles have been simplified to load more quickly on the map below."
                     "Wetlands are classified following the Cowardin (1979) wetlands classifications of 5 systems, and additional subsystems, "
                     "classes, and subclasses. System descriptions are as follows."
                 ),
