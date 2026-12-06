@@ -1437,12 +1437,14 @@ app_ui = ui.page_navbar(
         ),
         ui.card(
             ui.card_header('Project Limitations'),
+            ui.tags.ul(
             ui.tags.li('Short study period: 2020 to 2025 data may not capture long term trends in wildfire impact on wetlands.'),
             ui.tags.li('Limited data availability: analysis only includes recorded fires greater than 10 acres and recorded wetlands greater than 1 hectare, ' \
             'missing data from smaller occurences.'),
             ui.tags.li('Spatial sampling: random point analysis may be influenced by the distribution of wetlands and wildfires.'),
             ui.tags.li('Environmental factors: environmental factors such as drought, precipitation, and vegetation conditions are not included in analysis.'),
             ui.tags.li('Wetland Hydrology: variations in wetland hydrology, eg seasonality of flowing water, were not included in analysis.')
+        ),
         ),
         ui.card(
             ui.card_header('Project Information'),
