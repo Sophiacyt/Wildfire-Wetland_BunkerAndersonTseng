@@ -1435,6 +1435,13 @@ app_ui = ui.page_navbar(
                 'to EPSG:26910, UTM Zone 10N.'
             ),
         ),
+        ui.card(
+            ui.card_header('Project Limitations'),
+            ui.p('This dashboard was built as a final project for the Duke Nicholas School of the Environment course ENV712 - Environmental '
+            'Data Exploration II: Applied Analysis and Visualization. Authors: Kat' \
+            ' Anderson, Mason Bunker, Sophia Tseng.')
+        ),
+
 
         ui.card(
             ui.card_header('Project Information'),
@@ -1752,7 +1759,10 @@ ui.card(
                     "as you get closer to a wildfire you get farther away from a wetland."
                 ),
                 ui.tags.li(
-                    "Actual trendlines vary by wetland system and subsystem, with no R^2 values indicating a strong linear trendline associated with the data."
+                    "Actual trendlines vary by wetland system and subsystem, with no R",
+                    ui.tags.sup("2"),
+                    " values indicating a strong linear trendline associated with the data. While p values remain under 0.05 for almost all results, the limitations of a small " \
+                    "sample size and the possibility of spatial autocorrelation must be kept in mind. " \
                 ),
             ),
 
