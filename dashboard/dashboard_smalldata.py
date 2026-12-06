@@ -33,6 +33,7 @@ import pandas as pd
 import geopandas as gpd
 import platform
 import numpy as np
+from scipy import stats
 
 from shiny import App, ui, render, reactive
 from shinywidgets import output_widget, render_plotly
@@ -271,6 +272,8 @@ def plot_points(System, Subsystems=None):
                 else np.nan
             )
 
+            p_value = stats.linregress(x, y).pvalue
+
             # Add overall regression line
             x_line = np.linspace(
                 x.min(),
@@ -306,7 +309,8 @@ def plot_points(System, Subsystems=None):
                     f"Subsystem: Not applicable<br>"
                     f"Slope: {slope:.4f}<br>"
                     f"Y-intercept: {intercept:.4f}<br>"
-                    f"R² = {r2:.4f}</b>"
+                    f"R² = {r2:.4f}<br>"
+                    f"p-value = {p_value:.3e}</b>"
                 ),
                 showarrow=False,
                 xanchor="right",
@@ -372,6 +376,8 @@ def plot_points(System, Subsystems=None):
                 else np.nan
             )
 
+            p_value = stats.linregress(x, y).pvalue
+        
             # Generate regression line
             x_line = np.linspace(
                 x.min(),
@@ -407,7 +413,8 @@ def plot_points(System, Subsystems=None):
                     f"Subsystem: {subsystem_title}<br>"
                     f"Slope: {slope:.4f}<br>"
                     f"Y-intercept: {intercept:.4f}<br>"
-                    f"R² = {r2:.4f}</b>"
+                    f"R² = {r2:.4f}<br>"
+                    f"p-value = {p_value:.3e}</b>"
                 ),
                 showarrow=False,
                 xanchor="right",
@@ -1687,7 +1694,7 @@ app_ui = ui.page_navbar(
                                 ui.tags.li('Overall, percent of wetland area burned remains low, indicating a ' \
                                 'majority of wetland area did not experience wildfire in the last 6 years.'),
                                 ui.tags.li('Palustrine and riverine wetlands, which typically have more woody vegetation, have higher ' \
-                                'percentages of wetland burned compared to the other three systems.'),
+                                'percentages of wetland burned compared to the other three systems, and aligning with our hypothesis and current literature.'),
                                 ui.tags.li('There are several years where estuarine, marine, or lacustrine systems did not experience wildfire.')
                     ),
 
@@ -1745,7 +1752,7 @@ ui.card(
                     "as you get closer to a wildfire you get farther away from a wetland."
                 ),
                 ui.tags.li(
-                    "Actual trendlines vary by wetland system and subsystem, with no R^2 values indicating significant trendlines."
+                    "Actual trendlines vary by wetland system and subsystem, with no R^2 values indicating a strong linear trendline associated with the data."
                 ),
             ),
 
