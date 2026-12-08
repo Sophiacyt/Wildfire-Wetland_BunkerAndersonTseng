@@ -1,6 +1,5 @@
 # Wildfire Wetland_BunkerAndersonTseng
 Group Project - Wildfires & Wetlands
-Group project about wildfire & wetland
 
 - Team Name: Wildfire and Wetland Interactions in California (Team 8)
 - Team Members: Kat Anderson, Mason Bunker, Sophia Tseng
@@ -9,11 +8,11 @@ Group project about wildfire & wetland
 ## Research Question: How are wetlands affected by wildfires in the state of California? 
 ### Supporting Questions: 
 1. How close are CA wetlands to wildfires? 
-2. How much wetland was burned in the last 6 years and which wetland systems are most affected?
+2. What types of wetlands are most impacted by wildfires inside the study area?
 3. What is the spatial relationship, if any, between wetlands and wildfires?
 
-# To access dashboard: 
-- locate dashboard.py script under dashboard folder in repository
+# To access dashboard through GitHub: 
+- locate dashboard_smalldata.py script under dashboard folder in repository
 - Install shiny environment if necessary using the following commands 
     - conda create -n env700-shiny python=3.12
     - activate env700-shiny
@@ -24,9 +23,9 @@ Group project about wildfire & wetland
     - conda activate env700-shiny
     - shiny run --reload dashboard/dashboard.py
 
-
-
-
+# To access dashboard through wetsite: 
+- Follow link for dashboard run supported by Posit
+- https://01a1f054-6eec-fbee-bd62-a86fb160b804.share.connect.posit.cloud/
 
 
 
@@ -149,7 +148,10 @@ Replace `YOUR_PROJECT_FOLDER` and `your_dataset.csv` with the appropriate folder
 - Wetlands data subset to all wetlands greater than 1 hectare.
 - Fire data subset to fires between 2020 and 2025. Fires without valid geometries were removed. 
 
+### Dashboard Data
+- Much of the dashboard data stored in CSV format to load visuals quickly and have files under the Github size limit
+- Stored under data/processed
 
-### Statistical analysis 
-### Mapping
-
+### File Organization
+- Work for each assignment exists under scripts/AX where X refers to assignments 1-5. 
+- A1 = data exploration, A2 = data cleaning, A3 = preliminary analysis, A4 = analysis and dashboard layout, A5 = final analysis and products

@@ -33,6 +33,7 @@ import pandas as pd
 import geopandas as gpd
 import platform
 import numpy as np
+from scipy import stats
 
 from shiny import App, ui, render, reactive
 from shinywidgets import output_widget, render_plotly
@@ -271,6 +272,8 @@ def plot_points(System, Subsystems=None):
                 else np.nan
             )
 
+            p_value = stats.linregress(x, y).pvalue
+
             # Add overall regression line
             x_line = np.linspace(
                 x.min(),
@@ -306,7 +309,8 @@ def plot_points(System, Subsystems=None):
                     f"Subsystem: Not applicable<br>"
                     f"Slope: {slope:.4f}<br>"
                     f"Y-intercept: {intercept:.4f}<br>"
-                    f"R² = {r2:.4f}</b>"
+                    f"R² = {r2:.4f}<br>"
+                    f"p-value = {p_value:.3e}</b>"
                 ),
                 showarrow=False,
                 xanchor="right",
@@ -372,6 +376,8 @@ def plot_points(System, Subsystems=None):
                 else np.nan
             )
 
+            p_value = stats.linregress(x, y).pvalue
+        
             # Generate regression line
             x_line = np.linspace(
                 x.min(),
@@ -407,7 +413,8 @@ def plot_points(System, Subsystems=None):
                     f"Subsystem: {subsystem_title}<br>"
                     f"Slope: {slope:.4f}<br>"
                     f"Y-intercept: {intercept:.4f}<br>"
-                    f"R² = {r2:.4f}</b>"
+                    f"R² = {r2:.4f}<br>"
+                    f"p-value = {p_value:.3e}</b>"
                 ),
                 showarrow=False,
                 xanchor="right",
@@ -1428,7 +1435,17 @@ app_ui = ui.page_navbar(
                 'to EPSG:26910, UTM Zone 10N.'
             ),
         ),
-
+        ui.card(
+            ui.card_header('Project Limitations'),
+            ui.tags.ul(
+            ui.tags.li('Short study period: 2020 to 2025 data may not capture long term trends in wildfire impact on wetlands.'),
+            ui.tags.li('Limited data availability: analysis only includes recorded fires greater than 10 acres and recorded wetlands greater than 1 hectare, ' \
+            'missing data from smaller occurences.'),
+            ui.tags.li('Spatial sampling: random point analysis may be influenced by the distribution of wetlands and wildfires.'),
+            ui.tags.li('Environmental factors: environmental factors such as drought, precipitation, and vegetation conditions are not included in analysis.'),
+            ui.tags.li('Wetland Hydrology: variations in wetland hydrology, eg seasonality of flowing water, were not included in analysis.')
+        ),
+        ),
         ui.card(
             ui.card_header('Project Information'),
             ui.p('This dashboard was built as a final project for the Duke Nicholas School of the Environment course ENV712 - Environmental '
@@ -1534,9 +1551,9 @@ app_ui = ui.page_navbar(
 
                 ui.p(
                     "Wetlands shapefile data comes from the National Wetland Inventory, downloaded for the state of California, and has been "
-                    "subset to wetlands above 10 acres. This dataset "
-                    "Wetlands are classified following the Cowardin (1979) wetlands classifications of 5 systems, and additional subsystems, "
-                    "classes, and subclasses. System descriptions are as follows."
+                    "subset to wetlands above 10 acres. Wetlands shapefiles have been simplified to load more quickly on the map below."
+                    "Rather than use land cover designations woody wetland and emergent herbaceous wetland, wetlands are classified following the Cowardin (1979) wetlands classifications of 5 systems, and additional subsystems, "
+                    "classes, and subclasses for a more in depth review. System descriptions are as follows."
                 ),
 
                 ui.tags.ul(
@@ -1687,7 +1704,7 @@ app_ui = ui.page_navbar(
                                 ui.tags.li('Overall, percent of wetland area burned remains low, indicating a ' \
                                 'majority of wetland area did not experience wildfire in the last 6 years.'),
                                 ui.tags.li('Palustrine and riverine wetlands, which typically have more woody vegetation, have higher ' \
-                                'percentages of wetland burned compared to the other three systems.'),
+                                'percentages of wetland burned compared to the other three systems, and aligning with our hypothesis and current literature.'),
                                 ui.tags.li('There are several years where estuarine, marine, or lacustrine systems did not experience wildfire.')
                     ),
 
@@ -1745,7 +1762,10 @@ ui.card(
                     "as you get closer to a wildfire you get farther away from a wetland."
                 ),
                 ui.tags.li(
-                    "Actual trendlines vary by wetland system and subsystem, with no R^2 values indicating significant trendlines."
+                    "Actual trendlines vary by wetland system and subsystem, with no R",
+                    ui.tags.sup("2"),
+                    " values indicating a strong linear trendline associated with the data. While p values remain under 0.05 for almost all results, the limitations of a small " \
+                    "sample size and the possibility of spatial autocorrelation must be kept in mind. " \
                 ),
             ),
 
