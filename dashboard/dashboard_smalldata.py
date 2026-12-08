@@ -1430,7 +1430,7 @@ app_ui = ui.page_navbar(
                     target="_blank"
                 ),
                 '. Data was downloaded for the state of California and subset to include only wetlands '
-                'greater than 1 hectare. Raw data was projected in equal-area Albers '
+                'greater than 1 hectare (10,000 m^2). Raw data was projected in equal-area Albers '
                 'projection for the 1983 North American Datum, but has been reprojected '
                 'to EPSG:26910, UTM Zone 10N.'
             ),
@@ -1461,22 +1461,29 @@ app_ui = ui.page_navbar(
     ui.nav_panel(
     "Wildfire",
 
+        ui.card(
+            ui.card_header("Wetlands Data"),
+
+            ui.card(
+                ui.p(
+                    'Wildfire shapefile data comes from the California Historical Fire Perimeters'
+                    ' dataset, maintained by CalFire, and reporting fires greater than or equal to 10 acres'
+                    ' inside the state between 1910 and 2025. For this project, data has been subset to years '
+                    'between 2020 and 2025. '
+                ),
+            ),
+        ),
+
     # --------------------------------------------------
     # INFORMATION + FIRE EXPLORATION
     # --------------------------------------------------
 
-    ui.layout_columns(
+        ui.layout_columns(
 
         # card on left with wildfire data info
         ui.card(
-            ui.card_header("Wildfire Data"),
 
-            ui.p(
-                'Wildfire shapefile data comes from the California Historical Fire Perimeters'
-                ' dataset, maintained by CalFire, and reporting fires greater than or equal to 10 acres'
-                ' inside the state between 1910 and 2025. For this project, data has been subset to years '
-                'between 2020 and 2025. '
-            ),
+
             ui.p("Overall, wildfire data suggests that wildfire ignition causes are associated with " \
                 "different seasonal patterns and fire-size distributions. Lightning is particularly notable "
                 "for its association with large burned areas, while several human-related causes are more frequently " \
@@ -1529,6 +1536,11 @@ app_ui = ui.page_navbar(
     ui.card(
         ui.card_header("California Wildfires (2020–2025)"),
 
+        ui.p(
+            "This interactive map uses EPSG: 4326 as the coordinate referecne system. " \
+            "Toggle different years on/off using the checkboxes in the upper right. For more information about a given fire, " \
+            "hover your cursor over the polygon to see the Fire Name, month of alarm, and cause."),
+
         make_legend(fire_colors),
 
         ui.HTML(fire_map_left._repr_html_()),
@@ -1542,33 +1554,51 @@ app_ui = ui.page_navbar(
 
     ui.nav_panel(
         "Wetlands",
+        ui.card(
+            ui.card_header("Wetlands Data"),
+
+            ui.p(
+                "Wetlands shapefile data comes from the National Wetland Inventory, downloaded for the state of California, and has been "
+                "subset to wetlands above 1 hectare (10,000 m^2). This dataset classifies wetlands using the " \
+                "Cowardin (1979) method  of system, subsystem, class, and subclass. " \
+                "System is the broadest classifcation method and aligns with the concept of habitat. The five types can be described are as follows:"
+            ),
+
+            ui.tags.ul(
+                ui.tags.li("Marine: open ocean or high energy wetlands with salinity greater than 0.5ppt."),
+
+                ui.tags.li("Estuarine: semi-enclosed or low energy wetlands with salinity greater than 0.5ppt."),
+
+                ui.tags.li("Riverine: freshwater wetlands confined to a channel."),
+
+                ui.tags.li("Lacustrine: freshwater wetlands exceeding 20 acres or being deeper than 2.5m."),
+
+                ui.tags.li(
+                    "Palustrine: freshwater wetlands dominated by trees or woody vegetation, or those "
+                    "freshwater inland wetlands less than 20 acres or shallower than 2.5m."
+                ),
+            ),
+
+            ui.p(
+                'Subsystem options are dependent on the given system and describe the type of water within the wetland. ' \
+                'For example, in marine and estuarine, "subtidal" refers to water that is below the low tide line, where the wetland is always inundated, ' \
+                'whereas "intertidal" refers to the portion of wetland that sits between the high tide and low tide, not always flooded. Subsystem for lacustrine wetlands depends on lake depth, ' \
+                'with "littoral" subsystems representing shores and "limnetic" areas where the water is at least 5m deep DOUBLE CHECK.' \
+                'For riverine  wetlands, subsystem indicates the type of flow through the system, including intermittent and tidal flows, as well as high and low slope perrenial flows. '
+            ),
+        ),
 
         ui.layout_columns(
 
-            # wetlands data info on left
+        # how to read on left
             ui.card(
-                ui.card_header("Wetlands Data"),
-
+                ui.card_header("How to read the Sankey Diagram"),
                 ui.p(
-                    "Wetlands shapefile data comes from the National Wetland Inventory, downloaded for the state of California, and has been "
-                    "subset to wetlands above 10 acres. Wetlands shapefiles have been simplified to load more quickly on the map below."
-                    "Rather than use land cover designations woody wetland and emergent herbaceous wetland, wetlands are classified following the Cowardin (1979) wetlands classifications of 5 systems, and additional subsystems, "
-                    "classes, and subclasses for a more in depth review. System descriptions are as follows."
-                ),
-
-                ui.tags.ul(
-                    ui.tags.li("Marine: open ocean or high energy wetlands with salinity greater than 0.5ppt."),
-
-                    ui.tags.li("Estuarine: semi-enclosed or low energy wetlands with salinity greater than 0.5ppt."),
-
-                    ui.tags.li("Riverine: freshwater wetlands confined to a channel."),
-
-                    ui.tags.li("Lacustrine: freshwater wetlands exceeding 20 acres or being deeper than 2.5m."),
-
-                    ui.tags.li(
-                        "Palustrine: freshwater wetlands dominated by trees or woody vegetation, or those "
-                        "freshwater inland wetlands less than 20 acres or shallower than 2.5m."
-                    ),
+                    "The Sankey diagram to the right displays the total hectares of wetland in each of the Cowardin classification levels as present in the data set."
+                    "Each node is labeled representing the system, subsystem, or class it contains. The flows coming into/out of the nodes show the hierarchial nature of the classification system."
+                    "The acreage within a given system will also be within the given subsystem options and will be within the given class options as well."
+                    "For example, the lacustrine system splits into two subsystems, littoral and limnetic, and is the largest and only contributor for both subsystems, so it stays the same color. "
+                    "For class however, the littoral subsystem goes to both unconsolidated shore and unconsolidated bottom. Only unconsolidated bottom maintains the lacustrine color because the majority of the area is lacustrine, whereas unconsolidated bottom is primarily marine and uses the marine system color."
                 ),
             ),
 
@@ -1585,6 +1615,12 @@ app_ui = ui.page_navbar(
         # wetland map at bottom
         ui.card(
             ui.card_header("California Wetlands Map"),
+
+            ui.p(
+                "This interactive map uses EPSG: 4326 as the coordinate referecne system. " \
+                "Toggle different wetland systems on/off using the checkboxes in the upper right. For more information about a given wetland, " \
+                "hover your cursor over the polygon to see the wetland system, subsystem, and class."
+            ),
 
             # System color legend
             make_legend(system_colors),
