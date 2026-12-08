@@ -1462,7 +1462,7 @@ app_ui = ui.page_navbar(
     "Wildfire",
 
         ui.card(
-            ui.card_header("Wetlands Data"),
+            ui.card_header("Wildfire Data"),
 
             ui.card(
                 ui.p(
@@ -1561,7 +1561,7 @@ app_ui = ui.page_navbar(
                 "Wetlands shapefile data comes from the National Wetland Inventory, downloaded for the state of California, and has been "
                 "subset to wetlands above 1 hectare (10,000 m^2). This dataset classifies wetlands using the " \
                 "Cowardin (1979) method  of system, subsystem, class, and subclass. " \
-                "System is the broadest classifcation method and aligns with the concept of habitat. The five types can be described are as follows:"
+                "System is the broadest classification method and aligns with the concept of habitat. The five types can be described are as follows:"
             ),
 
             ui.tags.ul(
@@ -1583,7 +1583,7 @@ app_ui = ui.page_navbar(
                 'Subsystem options are dependent on the given system and describe the type of water within the wetland. ' \
                 'For example, in marine and estuarine, "subtidal" refers to water that is below the low tide line, where the wetland is always inundated, ' \
                 'whereas "intertidal" refers to the portion of wetland that sits between the high tide and low tide, not always flooded. Subsystem for lacustrine wetlands depends on lake depth, ' \
-                'with "littoral" subsystems representing shores and "limnetic" areas where the water is at least 5m deep DOUBLE CHECK.' \
+                'with "littoral" subsystems representing shores and "limnetic" areas where the water is at least 2m deep. ' \
                 'For riverine  wetlands, subsystem indicates the type of flow through the system, including intermittent and tidal flows, as well as high and low slope perrenial flows. '
             ),
         ),
@@ -1594,11 +1594,11 @@ app_ui = ui.page_navbar(
             ui.card(
                 ui.card_header("How to read the Sankey Diagram"),
                 ui.p(
-                    "The Sankey diagram to the right displays the total hectares of wetland in each of the Cowardin classification levels as present in the data set."
-                    "Each node is labeled representing the system, subsystem, or class it contains. The flows coming into/out of the nodes show the hierarchial nature of the classification system."
-                    "The acreage within a given system will also be within the given subsystem options and will be within the given class options as well."
+                    "The Sankey diagram to the right displays the total hectares of wetland in each of the Cowardin classification levels as present in the data set. "
+                    "Each node is labeled representing the system, subsystem, or class it contains. The flows coming into/out of the nodes show the hierarchial nature of the classification system. "
+                    "The acreage within a given system will also be within the given subsystem options and will be within the given class options as well. "
                     "For example, the lacustrine system splits into two subsystems, littoral and limnetic, and is the largest and only contributor for both subsystems, so it stays the same color. "
-                    "For class however, the littoral subsystem goes to both unconsolidated shore and unconsolidated bottom. Only unconsolidated bottom maintains the lacustrine color because the majority of the area is lacustrine, whereas unconsolidated bottom is primarily marine and uses the marine system color."
+                    "For class however, the littoral subsystem goes to both unconsolidated shore and unconsolidated bottom. Only unconsolidated bottom maintains the lacustrine color because the majority of the area is lacustrine, whereas unconsolidated bottom is primarily marine and uses the marine system color. "
                 ),
             ),
 
@@ -1617,7 +1617,7 @@ app_ui = ui.page_navbar(
             ui.card_header("California Wetlands Map"),
 
             ui.p(
-                "This interactive map uses EPSG: 4326 as the coordinate referecne system. " \
+                "This interactive map uses EPSG:4326 as the coordinate reference system. " \
                 "Toggle different wetland systems on/off using the checkboxes in the upper right. For more information about a given wetland, " \
                 "hover your cursor over the polygon to see the wetland system, subsystem, and class."
             ),
